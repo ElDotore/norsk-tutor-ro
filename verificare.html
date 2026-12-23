@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificare, norsk-tutor-ro</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  li { margin: .25rem 0; }
+  .picat { color: #b01030; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .picat { color: #ff8594; } }
+</style>
+</head>
+<body>
+<h1>Verificarea proiectului</h1>
+<p id="total" role="status">Se verifică…</p>
+<ul id="lista"></ul>
+
+<script src="date/intrebari.js"></script>
+<script src="date/instructiuni.js"></script>
+<script src="js/corectare.js"></script>
+<script>
+const { CATEGORII, INTREBARI, INSTRUCTIUNI, Corectare } = window;
+const rezultate = [];
+
+// Fiecare verificare întoarce lista problemelor găsite. Listă goală înseamnă că a trecut.
+function verifica(nume, gasesteProbleme) {
+  let probleme;
+  try { probleme = gasesteProbleme(); } catch (eroare) { probleme = [String(eroare)]; }
+  rezultate.push({ nume, probleme });
+}
+const dublate = lista => lista.filter((x, i) => lista.indexOf(x) !== i);
+const dupaId = id => INTREBARI.find(q => q.id === id);
+
+// Datele
+verifica('Fiecare id e unic', () => dublate(INTREBARI.map(q => q.id)));
+verifica('Nicio întrebare nu se repetă', () => dublate(INTREBARI.map(q => q.intrebare)));
+verifica('Categoriile și nivelurile există', () => INTREBARI
+  .filter(q => !(q.categorie in CATEGORII) || !['A1', 'A2', 'B1', 'B2'].includes(q.nivel)).map(q => q.id));
+verifica('Fiecare categorie are întrebări', () => Object.keys(CATEGORII)
+  .filter(c => !INTREBARI.some(q => q.categorie === c)));
+verifica('Fiecare întrebare are răspuns și explicație', () => INTREBARI
+  .filter(q => !q.intrebare || !q.explicatie || !Array.isArray(q.raspunsuri) || q.raspunsuri.length === 0).map(q => q.id));
+verifica('Marcajele [[ ]] sunt închise corect', () => INTREBARI
+  .filter(q => /\[\[|\]\]/.test((q.intrebare + q.explicatie).replace(/\[\[[^[\]]+\]\]/g, ''))).map(q => q.id));
+verifica('Toate răspunsurile acceptate trec corectarea', () => INTREBARI.flatMap(q =>
+  q.raspunsuri.concat(q.acceptate || [])
+    .filter(r => Corectare.corecteaza(r, q) !== 'corect').map(r => q.id + ': ' + r)));
+verifica('Genul întrebat nu apare în alte întrebări', () => INTREBARI.filter(q => q.categorie === 'gen').flatMap(q => {
+  const cuvant = q.intrebare.match(/\[\[(.+?)\]\]/)[1];
+  const cuArticol = new RegExp('(^|[^\\p{L}])(en|ei|et) ' + cuvant + '($|[^\\p{L}])', 'u');
+  return INTREBARI.filter(alta => alta !== q && cuArticol.test(alta.intrebare)).map(alta => q.id + ' se vede în ' + alta.id);
+}));
+verifica('Instrucțiunile profesorului există', () => INSTRUCTIUNI && INSTRUCTIUNI.length > 500 ? [] : ['text lipsă']);
+
+// Corectarea
+const cazuri = [
+  ['substantiv-03', 'Boka.', 'corect'],
+  ['substantiv-03', 'boka/boken', 'corect'],
+  ['substantiv-03', 'boka sau boken', 'corect'],
+  ['substantiv-03', 'boka/boket', 'gresit'],
+  ['substantiv-08', 'boker', 'aproape'],
+  ['substantiv-08', 'boeker', 'aproape'],
+  ['substantiv-08', 'bok', 'gresit'],
+  ['gen-01', 'et (neutru)', 'corect'],
+  ['gen-02', 'en/et', 'gresit'],
+  ['gen-02', '', 'gresit'],
+  ['gen-02', '   ', 'gresit'],
+  ['ordine-03', 'HVOR BOR DU', 'corect'],
+  ['ordine-03', 'Hvor du bor?', 'gresit'],
+  ['ordine-07', 'Hvis det regner,blir jeg hjemme', 'corect'],
+  ['ordine-07', 'blir jeg hjemme', 'corect'],
+  ['vocabular-03', 'i gar', 'aproape'],
+  ['vocabular-06', '07.30', 'corect'],
+  ['vocabular-06', '8:30', 'gresit']
+];
+verifica('Corectarea dă rezultatul așteptat', () => cazuri
+  .filter(([id, raspuns, asteptat]) => Corectare.corecteaza(raspuns, dupaId(id)) !== asteptat)
+  .map(([id, raspuns, asteptat]) => `${id} „${raspuns}”: așteptat ${asteptat}, primit ${Corectare.corecteaza(raspuns, dupaId(id))}`));
+
+// Citirea listei primite de la un model
+const formate = ['1. et', '1) et', '1: et', '1 - et', '1 et', '1.et', '**1.** et', '1. **et**', '- 1. et', '| 1 | et |', '  1. `et`  '];
+verifica('Lista se citește în toate formatele uzuale', () => formate
+  .filter(f => Corectare.normalizeaza(Corectare.citesteRaspunsuri(f).get(1) || '') !== 'et'));
+verifica('Ora din răspuns nu e luată drept număr de întrebare', () => {
+  const citit = Corectare.citesteRaspunsuri('44. 7:30');
+  return citit.size === 1 && citit.get(44) === '7:30' ? [] : [JSON.stringify([...citit])];
+});
+verifica('Liniile fără număr sunt ignorate', () =>
+  Corectare.citesteRaspunsuri('Iată răspunsurile:\n\n1. et\nSucces!').size === 1 ? [] : ['a citit linii în plus']);
+
+const foaie = INTREBARI.map((q, i) => `${i + 1}. ${q.raspunsuri[0]}`);
+const corecte = text => Corectare.puncteaza(text, INTREBARI).filter(r => r.rezultat === 'corect').length;
+verifica('O foaie perfectă primește punctaj maxim', () =>
+  corecte(foaie.join('\n')) === INTREBARI.length ? [] : [corecte(foaie.join('\n')) + ' din ' + INTREBARI.length]);
+verifica('O greșeală scade un punct', () =>
+  corecte(['1. xyz', ...foaie.slice(1)].join('\n')) === INTREBARI.length - 1 ? [] : ['punctaj greșit']);
+verifica('Răspunsurile lipsă sunt marcate', () =>
+  Corectare.puncteaza('', INTREBARI).every(r => r.rezultat === 'lipsa') ? [] : ['nu toate sunt marcate']);
+
+// Afișarea
+const picate = rezultate.filter(r => r.probleme.length > 0);
+document.getElementById('total').textContent = picate.length === 0
+  ? `Toate cele ${rezultate.length} verificări au trecut. Setul are ${INTREBARI.length} de întrebări.`
+  : `${picate.length} din ${rezultate.length} verificări au picat.`;
+for (const r of [...picate, ...rezultate.filter(r => r.probleme.length === 0)]) {
+  const li = document.createElement('li');
+  li.textContent = r.probleme.length ? `Picat: ${r.nume}. ${r.probleme.join('; ')}` : `Trecut: ${r.nume}`;
+  if (r.probleme.length) li.className = 'picat';
+  document.getElementById('lista').append(li);
+}
+</script>
+</body>
+</html>

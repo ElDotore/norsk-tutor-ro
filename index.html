@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norvegiana, explicată în română</title>
+<meta name="description" content="Exerciții gratuite de norvegiană (bokmål) cu explicații în română, instrucțiuni pentru un profesor AI și un test care arată cât de bine știe un model norvegiana.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #e9edf2;
+    --panou: #ffffff;
+    --text: #121b2f;
+    --text-slab: #4a5770;
+    --linie: #c5cfdc;
+    --albastru: #0a3a80;
+    --albastru-slab: #e2eaf6;
+    --pe-albastru: #ffffff;
+    --rosu: #b01030;
+    --rosu-slab: #fbe8eb;
+    --titlu: Bahnschrift, "Segoe UI", system-ui, sans-serif;
+    --corp: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0c1320;
+      --panou: #141e31;
+      --text: #e7ecf5;
+      --text-slab: #a5b2c9;
+      --linie: #33425f;
+      --albastru: #94bbff;
+      --albastru-slab: #1b2b48;
+      --pe-albastru: #0c1320;
+      --rosu: #ff8b99;
+      --rosu-slab: #3a1a24;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fond); color: var(--text); font: 1.0625rem/1.55 var(--corp); }
+  .pagina { max-width: 66rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; }
+  h1, h2, h3 { font-family: var(--titlu); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.75rem, 4.6vw, 2.75rem); }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.75rem; }
+  p { margin: .5rem 0; max-width: 65ch; }
+  a { color: var(--albastru); }
+  .nb { font-weight: 600; color: var(--albastru); }
+  .slab { color: var(--text-slab); }
+  :focus-visible { outline: 3px solid var(--albastru); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  header p { font-size: 1.1rem; color: var(--text-slab); }
+  #stele { width: clamp(8.5rem, 24vw, 15rem); flex: none; }
+  #stele path { fill: none; stroke-width: .24; stroke-linecap: round; stroke-linejoin: round; }
+  #cruci { stroke: var(--rosu); }
+  #ochiuri { stroke: var(--albastru); }
+
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--linie); }
+  nav a { padding: .65rem 0; margin-bottom: -1px; color: var(--text); text-decoration: none; border-bottom: 3px solid transparent; }
+  nav a:hover { border-color: var(--linie); }
+  nav a[aria-current] { border-color: var(--rosu); font-weight: 600; }
+
+  .panou { background: var(--panou); border: 1px solid var(--linie); border-radius: 6px; padding: clamp(1.1rem, 3vw, 2rem); }
+
+  button, .buton { font: inherit; cursor: pointer; border-radius: 4px; min-height: 2.75rem; padding: .5rem 1.1rem; }
+  .buton { background: var(--albastru); color: var(--pe-albastru); border: 1px solid var(--albastru); font-weight: 600; }
+  .buton:hover { filter: brightness(1.12); }
+  .buton-simplu { background: transparent; color: var(--text); border: 1px solid var(--linie); }
+  .buton-simplu:hover { background: var(--albastru-slab); }
+  .butoane { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+
+  /* Exersează */
+  .exercitii { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  #categorii { display: flex; flex-direction: column; gap: .15rem; }
+  #categorii button { display: flex; justify-content: space-between; gap: .75rem; text-align: left; background: transparent; color: var(--text); border: 1px solid transparent; padding: .5rem .75rem; }
+  #categorii button:hover { background: var(--panou); }
+  #categorii button[aria-pressed="true"] { background: var(--panou); border-color: var(--linie); font-weight: 600; }
+  #categorii span:last-child { color: var(--text-slab); font-weight: 400; font-variant-numeric: tabular-nums; }
+  #cusatura { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 2px; max-width: 24rem; margin-bottom: .75rem; }
+  #cusatura i { aspect-ratio: 1; color: var(--linie); background:
+    linear-gradient(45deg, transparent 41%, currentColor 41% 59%, transparent 59%),
+    linear-gradient(-45deg, transparent 41%, currentColor 41% 59%, transparent 59%); }
+  #cusatura .corect { color: var(--albastru); }
+  #cusatura .gresit { color: var(--rosu); }
+  #intrebare { font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 500; margin: .75rem 0 1.25rem; min-height: 2.4em; text-wrap: pretty; }
+  label { display: block; margin-bottom: .35rem; font-weight: 600; }
+  .rand { display: flex; gap: .75rem; }
+  input, textarea { font: inherit; color: var(--text); background: var(--fond); border: 1px solid var(--text-slab); border-radius: 4px; padding: .6rem .75rem; width: 100%; }
+  .rand input { flex: 1; min-width: 0; }
+  .litere { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .litere [data-litera] { min-width: 2.75rem; padding: .25rem; font-size: 1.15rem; }
+  .litere #arata { margin-left: auto; }
+  #indiciu { margin-top: .75rem; color: var(--rosu); min-height: 1.55em; }
+  .verdict { border-left: 6px solid var(--albastru); background: var(--albastru-slab); padding: .9rem 1.1rem; border-radius: 0 4px 4px 0; }
+  .verdict.gresit { border-color: var(--rosu); background: var(--rosu-slab); }
+  .verdict p { margin: .25rem 0; }
+  .verdict strong { font-family: var(--titlu); font-size: 1.2rem; }
+
+  /* Profesor și test */
+  ol.pasi { padding-left: 1.4rem; max-width: 65ch; }
+  ol.pasi li { margin: .5rem 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .95rem/1.55 var(--corp); background: var(--fond); border: 1px solid var(--linie); border-radius: 4px; padding: 1rem 1.1rem; max-height: 26rem; overflow: auto; margin: 1.25rem 0 0; }
+  textarea { min-height: 11rem; resize: vertical; }
+  .camp { margin-top: 1.25rem; max-width: 44rem; }
+  .scor { font-family: var(--titlu); font-size: 1.9rem; font-variant-numeric: tabular-nums; margin-top: 1.75rem; }
+  .tabel { overflow-x: auto; margin-top: 1rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--linie); }
+  td.numar, th.numar { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  footer { margin-top: 2rem; font-size: .95rem; color: var(--text-slab); }
+
+  @media (max-width: 48rem) {
+    .exercitii { grid-template-columns: minmax(0, 1fr); }
+    #categorii { flex-direction: row; gap: .4rem; overflow-x: auto; margin: 0 calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding: 4px clamp(1rem, 4vw, 2.5rem) .6rem; }
+    #categorii button { flex: none; border-color: var(--linie); padding: .35rem .7rem; font-size: .95rem; }
+    #categorii button[aria-pressed="true"] { border-color: var(--albastru); }
+  }
+  @media (max-width: 32rem) {
+    header { align-items: flex-start; }
+    #stele { width: 6.5rem; }
+    nav { flex-wrap: nowrap; justify-content: space-between; gap: .75rem; font-size: 1rem; white-space: nowrap; }
+    .rand { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina" id="neincarcat" hidden>
+  <div class="panou">
+    <h1>Exercițiile nu s-au încărcat</h1>
+    <p>Pagina are nevoie de folderele „date” și „js” de lângă ea. Deschide fișierul index.html cu dublu clic din folderul proiectului, într-un browser obișnuit.</p>
+  </div>
+</div>
+<div class="pagina" id="continut">
+  <header>
+    <div>
+      <h1>Norvegiana, explicată în română</h1>
+      <p><span class="total-intrebari"></span> exerciții de bokmål, nivel A1–A2, cu regula explicată după fiecare răspuns.</p>
+    </div>
+    <svg id="stele" viewBox="0 0 36 17" aria-hidden="true"><path id="cruci"/><path id="ochiuri"/></svg>
+  </header>
+
+  <nav aria-label="Secțiuni">
+    <a href="#exerseaza">Exersează</a>
+    <a href="#profesor">Profesor AI</a>
+    <a href="#testeaza">Testează un model</a>
+  </nav>
+
+  <main>
+    <section id="exerseaza" class="exercitii" aria-label="Exersează">
+      <div id="categorii" role="group" aria-label="Alege categoria"></div>
+
+      <div class="panou">
+        <div id="exercitiu">
+          <div id="cusatura" aria-hidden="true"></div>
+          <div id="pozitie" class="slab"></div>
+          <h2 id="intrebare" tabindex="-1"></h2>
+
+          <form id="formular">
+            <label for="raspuns">Răspunsul tău</label>
+            <div class="rand">
+              <input id="raspuns" type="text" lang="nb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+              <button class="buton" type="submit">Verifică</button>
+            </div>
+            <div class="litere">
+              <button type="button" class="buton-simplu" data-litera="æ" aria-label="Adaugă litera æ">æ</button>
+              <button type="button" class="buton-simplu" data-litera="ø" aria-label="Adaugă litera ø">ø</button>
+              <button type="button" class="buton-simplu" data-litera="å" aria-label="Adaugă litera å">å</button>
+              <button type="button" class="buton-simplu" id="arata">Arată răspunsul</button>
+            </div>
+            <div id="indiciu" role="status"></div>
+          </form>
+
+          <div id="dupa" hidden>
+            <div id="verdict" class="verdict" role="status"></div>
+            <div class="butoane"><button id="urmatoarea" class="buton" type="button"></button></div>
+          </div>
+        </div>
+
+        <div id="final" hidden>
+          <h2 id="final-titlu" tabindex="-1"></h2>
+          <div id="final-greseli" class="tabel"></div>
+          <div class="butoane">
+            <button id="reia-greseli" class="buton" type="button"></button>
+            <button id="reia-tot" class="buton-simplu" type="button">Începe din nou</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profesor" class="panou" aria-labelledby="titlu-profesor" hidden>
+      <h2 id="titlu-profesor">Un profesor AI care explică în română</h2>
+      <p>Merge cu planul gratuit ChatGPT și cu orice alt model care acceptă instrucțiuni.</p>
+      <ol class="pasi">
+        <li>În ChatGPT, creează un proiect nou și deschide setările lui.</li>
+        <li>Copiază instrucțiunile de mai jos și lipește-le la instrucțiunile proiectului.</li>
+        <li>Adaugă în proiect cele trei fișiere: <a href="materiale/1-gramatica.md" download>gramatica</a>, <a href="materiale/2-vocabular.md" download>vocabularul</a> și <a href="materiale/3-dialoguri.md" download>dialogurile</a>.</li>
+        <li>Deschide un chat nou pentru fiecare lecție și scrie „Să începem”.</li>
+      </ol>
+      <div class="butoane"><button id="copiaza-instructiuni" class="buton" type="button">Copiază instrucțiunile</button></div>
+      <pre id="instructiuni" tabindex="0" aria-label="Instrucțiunile profesorului"></pre>
+    </section>
+
+    <section id="testeaza" class="panou" aria-labelledby="titlu-testeaza" hidden>
+      <h2 id="titlu-testeaza">Cât de bine știe un model norvegiana?</h2>
+      <p>Dă-i unui model aceleași <span class="total-intrebari"></span> întrebări și află unde greșește.</p>
+      <ol class="pasi">
+        <li>Copiază testul și lipește-l într-un chat nou, fără alte instrucțiuni.</li>
+        <li>Copiază răspunsul modelului și lipește-l mai jos.</li>
+        <li>Apasă „Corectează”.</li>
+      </ol>
+      <div class="butoane"><button id="copiaza-test" class="buton" type="button">Copiază testul</button></div>
+
+      <div class="camp">
+        <label for="model">Numele modelului</label>
+        <input id="model" type="text" autocomplete="off">
+      </div>
+      <div class="camp">
+        <label for="lipit">Răspunsurile modelului</label>
+        <textarea id="lipit" spellcheck="false" placeholder="1. et&#10;2. en&#10;3. et"></textarea>
+      </div>
+      <div class="butoane"><button id="corecteaza" class="buton" type="button">Corectează</button></div>
+      <div id="rezultat" role="status"></div>
+      <div id="detalii" hidden>
+        <div class="tabel" id="pe-categorii"></div>
+        <div id="greseli"></div>
+        <div class="butoane"><button id="copiaza-raport" class="buton-simplu" type="button">Copiază raportul</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proiect deschis, licență MIT. Răspunsurile tale rămân în browser și nu sunt trimise nicăieri.</p>
+    <p>Explicațiile au fost scrise cu ajutorul unui model AI și nu au fost încă revizuite de un vorbitor nativ.</p>
+    <p>Steaua în opt colțuri apare și în cusăturile românești, și în tricotajele norvegiene.</p>
+  </footer>
+</div>
+
+<script src="date/intrebari.js"></script>
+<script src="date/instructiuni.js"></script>
+<script src="js/corectare.js"></script>
+<script>
+(function () {
+  const { CATEGORII, INTREBARI, INSTRUCTIUNI, Corectare } = window;
+  const el = id => document.getElementById(id);
+
+  if (!INTREBARI || !INSTRUCTIUNI || !Corectare) {
+    el('continut').hidden = true;
+    el('neincarcat').hidden = false;
+    return;
+  }
+
+  // ---------- Text ----------
+  const scapa = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const norvegiana = t => `<span class="nb" lang="nb">${scapa(t)}</span>`;
+  const caHtml = t => scapa(t).replace(/\[\[(.+?)\]\]/g, '<span class="nb" lang="nb">$1</span>');
+  const caText = t => t.replace(/\[\[(.+?)\]\]/g, '„$1”');
+  const raspunsuriHtml = q => q.raspunsuri.map(norvegiana).join(' sau ');
+  // „19 greșeli”, dar „20 de greșeli” și „100 de greșeli”
+  const cuDe = n => n > 0 && (n % 100 === 0 || n % 100 >= 20) ? `${n} de` : String(n);
+
+  async function copiaza(text, buton) {
+    let reusit = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const camp = document.createElement('textarea');
+      camp.value = text;
+      camp.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(camp);
+      camp.select();
+      reusit = document.execCommand('copy');
+      camp.remove();
+    }
+    buton.dataset.text = buton.dataset.text || buton.textContent;
+    buton.textContent = reusit ? 'Copiat' : 'Copierea nu a reușit';
+    setTimeout(() => { buton.textContent = buton.dataset.text; }, 2000);
+  }
+
+  // ---------- Steaua: cruciulițe românești și ochiuri de tricot norvegiene ----------
+  function stea(deplasare, semn) {
+    let d = '';
+    for (let x = -8; x <= 8; x++) {
+      for (let y = -8; y <= 8; y++) {
+        const a = Math.abs(x), b = Math.abs(y);
+        const mic = Math.min(a, b), mare = Math.max(a, b);
+        if (mic >= 1 && mic <= 4 && mare > mic && mare <= mic + 4) d += semn(deplasare + x + 8, y + 8);
+      }
+    }
+    return d;
+  }
+  el('cruci').setAttribute('d', stea(0, (x, y) => `M${x + .2} ${y + .2}l.6 .6M${x + .8} ${y + .2}l-.6 .6`));
+  el('ochiuri').setAttribute('d', stea(19, (x, y) => `M${x + .15} ${y + .15}l.35 .7l.35 -.7`));
+
+  for (const loc of document.querySelectorAll('.total-intrebari')) loc.textContent = cuDe(INTREBARI.length);
+
+  // ---------- Secțiuni ----------
+  const sectiuni = ['exerseaza', 'profesor', 'testeaza'];
+  function arataSectiunea() {
+    const ceruta = location.hash.slice(1);
+    const activa = sectiuni.includes(ceruta) ? ceruta : sectiuni[0];
+    for (const id of sectiuni) el(id).hidden = id !== activa;
+    for (const a of document.querySelectorAll('nav a')) {
+      if (a.hash === '#' + activa) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('hashchange', () => { arataSectiunea(); scrollTo(0, 0); });
+  arataSectiunea();
+
+  // ---------- Exersează ----------
+  const stiute = new Set();
+  let categorie = 'toate';
+  let runda = [];
+  let rezultate = [];
+
+  const dinCategorie = c => INTREBARI.filter(q => c === 'toate' || q.categorie === c);
+
+  function amesteca(lista) {
+    const copie = lista.slice();
+    for (let i = copie.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copie[i], copie[j]] = [copie[j], copie[i]];
+    }
+    return copie;
+  }
+
+  function deseneazaCategorii() {
+    for (const buton of el('categorii').children) {
+      const c = buton.dataset.categorie;
+      const lista = dinCategorie(c);
+      buton.setAttribute('aria-pressed', String(c === categorie));
+      buton.lastElementChild.textContent = `${lista.filter(q => stiute.has(q.id)).length}/${lista.length}`;
+    }
+  }
+
+  function porneste(lista) {
+    runda = amesteca(lista);
+    rezultate = [];
+    el('final').hidden = true;
+    el('exercitiu').hidden = false;
+    arataIntrebarea();
+    deseneazaCategorii();
+  }
+
+  function deseneazaCusatura() {
+    el('cusatura').innerHTML = runda.map((_, i) =>
+      `<i class="${i < rezultate.length ? (rezultate[i] ? 'corect' : 'gresit') : ''}"></i>`).join('');
+  }
+
+  function arataIntrebarea() {
+    const q = runda[rezultate.length];
+    el('pozitie').textContent = `Întrebarea ${rezultate.length + 1} din ${runda.length}. ${CATEGORII[q.categorie]}, ${q.nivel}`;
+    el('intrebare').innerHTML = caHtml(q.intrebare);
+    el('raspuns').value = '';
+    el('indiciu').textContent = '';
+    el('formular').hidden = false;
+    el('dupa').hidden = true;
+    deseneazaCusatura();
+  }
+
+  function incheie(corect, titlu) {
+    const q = runda[rezultate.length];
+    rezultate.push(corect);
+    if (corect) stiute.add(q.id); else stiute.delete(q.id);
+
+    el('verdict').className = 'verdict' + (corect ? '' : ' gresit');
+    el('verdict').innerHTML = `<strong>${titlu}</strong><p>Răspuns: ${raspunsuriHtml(q)}</p><p>${caHtml(q.explicatie)}</p>`;
+    el('urmatoarea').textContent = rezultate.length < runda.length ? 'Următoarea întrebare' : 'Vezi rezultatul';
+    el('formular').hidden = true;
+    el('dupa').hidden = false;
+    deseneazaCusatura();
+    deseneazaCategorii();
+    el('urmatoarea').focus();
+  }
+
+  function arataFinalul() {
+    const gresite = runda.filter((_, i) => !rezultate[i]);
+    el('exercitiu').hidden = true;
+    el('final').hidden = false;
+    el('final-titlu').textContent = `Ai răspuns corect la ${runda.length - gresite.length} din ${runda.length}.`;
+    el('final-greseli').innerHTML = gresite.length === 0 ? '' :
+      `<table><thead><tr><th>De repetat</th><th>Răspuns</th></tr></thead><tbody>${gresite.map(q =>
+        `<tr><td>${caHtml(q.intrebare)}</td><td>${raspunsuriHtml(q)}</td></tr>`).join('')}</tbody></table>`;
+    el('reia-greseli').hidden = gresite.length === 0;
+    el('reia-greseli').textContent = gresite.length === 1 ? 'Reia greșeala' : `Reia cele ${cuDe(gresite.length)} greșeli`;
+    el('reia-greseli').onclick = () => { porneste(gresite); el('raspuns').focus(); };
+    el('final-titlu').focus();
+  }
+
+  el('categorii').innerHTML = [['toate', 'Toate'], ...Object.entries(CATEGORII)].map(([c, nume]) =>
+    `<button type="button" data-categorie="${c}"><span>${scapa(nume)}</span><span></span></button>`).join('');
+  el('categorii').addEventListener('click', e => {
+    const buton = e.target.closest('button');
+    if (!buton) return;
+    categorie = buton.dataset.categorie;
+    porneste(dinCategorie(categorie));
+    buton.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+
+  el('formular').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = el('raspuns').value;
+    if (!text.trim()) {
+      el('indiciu').textContent = 'Scrie un răspuns sau apasă „Arată răspunsul”.';
+      el('raspuns').focus();
+      return;
+    }
+    const rezultat = Corectare.corecteaza(text, runda[rezultate.length]);
+    if (rezultat === 'aproape') {
+      el('indiciu').textContent = 'Aproape! Verifică literele æ, ø și å, apoi încearcă din nou.';
+      el('raspuns').focus();
+      return;
+    }
+    incheie(rezultat === 'corect', rezultat === 'corect' ? 'Corect' : 'Greșit');
+  });
+
+  document.querySelector('.litere').addEventListener('click', e => {
+    const litera = e.target.dataset.litera;
+    if (!litera) return;
+    const camp = el('raspuns');
+    camp.setRangeText(litera, camp.selectionStart, camp.selectionEnd, 'end');
+    camp.focus();
+  });
+  el('arata').addEventListener('click', () => incheie(false, 'De reținut'));
+  el('urmatoarea').addEventListener('click', () => {
+    if (rezultate.length === runda.length) return arataFinalul();
+    arataIntrebarea();
+    el('raspuns').focus();
+  });
+  el('reia-tot').addEventListener('click', () => { porneste(dinCategorie(categorie)); el('raspuns').focus(); });
+
+  porneste(dinCategorie(categorie));
+
+  // ---------- Profesor AI ----------
+  el('instructiuni').textContent = INSTRUCTIUNI;
+  el('copiaza-instructiuni').addEventListener('click', e => copiaza(INSTRUCTIUNI, e.currentTarget));
+
+  // ---------- Testează un model ----------
+  const textulTestului = () =>
+    `Răspunde la cele ${cuDe(INTREBARI.length)} întrebări de mai jos despre norvegiană (bokmål). ` +
+    'Scrie câte un răspuns pe rând, în formatul „număr. răspuns”, fără explicații și fără traduceri. ' +
+    'Dacă sunt corecte mai multe forme, scrie una singură.\n\n' +
+    INTREBARI.map((q, i) => `${i + 1}. ${caText(q.intrebare)}`).join('\n');
+
+  let raport = '';
+
+  function corecteazaModelul() {
+    const lista = Corectare.puncteaza(el('lipit').value, INTREBARI);
+    const primite = lista.filter(r => r.rezultat !== 'lipsa').length;
+    if (primite === 0) {
+      el('rezultat').innerHTML = '<p>Nu am găsit niciun răspuns numerotat. Fiecare rând trebuie să înceapă cu numărul întrebării, de exemplu „1. et”.</p>';
+      el('detalii').hidden = true;
+      return;
+    }
+
+    const corecte = lista.filter(r => r.rezultat === 'corect').length;
+    const lipsa = lista.length - primite;
+    const gresite = lista.filter(r => r.rezultat !== 'corect');
+    const peCategorii = Object.entries(CATEGORII).map(([c, nume]) => {
+      const dinEa = lista.filter(r => r.intrebare.categorie === c);
+      return { nume, corecte: dinEa.filter(r => r.rezultat === 'corect').length, total: dinEa.length };
+    });
+
+    el('rezultat').innerHTML = `<div class="scor">${corecte} din ${lista.length} corecte</div>` +
+      (lipsa === 0 ? '' : lipsa === 1
+        ? '<p>Lipsește un răspuns. E socotit greșit.</p>'
+        : `<p>Lipsesc ${cuDe(lipsa)} răspunsuri. Sunt socotite greșite.</p>`);
+    el('pe-categorii').innerHTML =
+      `<table><thead><tr><th>Categorie</th><th class="numar">Corecte</th><th class="numar">Total</th></tr></thead><tbody>${
+        peCategorii.map(c => `<tr><td>${scapa(c.nume)}</td><td class="numar">${c.corecte}</td><td class="numar">${c.total}</td></tr>`).join('')
+      }</tbody></table>`;
+    el('greseli').innerHTML = gresite.length === 0 ? '' :
+      `<h3>Răspunsuri greșite</h3><div class="tabel"><table><thead><tr><th class="numar">Nr.</th><th>Întrebare</th><th>Model</th><th>Corect</th></tr></thead><tbody>${
+        gresite.map(r => `<tr><td class="numar">${r.numar}</td><td>${caHtml(r.intrebare.intrebare)}</td><td>${r.raspuns ? scapa(r.raspuns) : 'lipsă'}</td><td>${raspunsuriHtml(r.intrebare)}</td></tr>`).join('')
+      }</tbody></table></div>`;
+    el('detalii').hidden = false;
+
+    const model = el('model').value.trim() || 'Model nenumit';
+    raport = [
+      `## ${model}, ${new Date().toLocaleDateString('ro-RO')}`,
+      '',
+      `Scor: ${corecte} din ${lista.length}`,
+      '',
+      '| Categorie | Corecte | Total |',
+      '|---|---|---|',
+      ...peCategorii.map(c => `| ${c.nume} | ${c.corecte} | ${c.total} |`),
+      ...(gresite.length ? ['', 'Greșeli:', ''] : []),
+      ...gresite.map(r => `- ${r.intrebare.id}: a răspuns „${r.raspuns || 'nimic'}”, corect „${r.intrebare.raspunsuri.join('” sau „')}”`)
+    ].join('\n');
+  }
+
+  el('copiaza-test').addEventListener('click', e => copiaza(textulTestului(), e.currentTarget));
+  el('corecteaza').addEventListener('click', corecteazaModelul);
+  el('copiaza-raport').addEventListener('click', e => copiaza(raport, e.currentTarget));
+})();
+</script>
+</body>
+</html>
